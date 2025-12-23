@@ -1,0 +1,11 @@
+scrape_configs:
+  - job_name: 'selenoid'
+    metrics_path: '/metrics'
+    scheme: 'http'
+    static_configs:
+      - targets: [ 'selenoid:4444' ]
+
+  - job_name: 'grafana'
+    scheme: 'http'
+    static_configs:
+      - targets: [ 'grafana:3000' ]
